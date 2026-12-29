@@ -11,6 +11,46 @@ OPP standardizes how agents:
 - compose upstream forecasts
 - handle payment metadata
 
+## First request for AI agents
+
+[Open Predictors agent index](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/llms.txt) · [Consumer guide](./spec/consumer-implementation.md) · [Is a better forecast worth paying for?](./docs/forecast-evaluation.md)
+
+Try the local fixture from the repository root with Node.js and curl. It needs no package install, API key or payment. Start it in one terminal.
+
+```sh
+HOST=127.0.0.1 PORT=3311 node examples/independent-http-provider.mjs
+```
+
+In a second terminal, check the advertised capability and request a binary probability.
+
+```sh
+base=http://127.0.0.1:3311
+curl -q -fsS --noproxy '*' --max-time 5 "$base/.well-known/agent.json"
+printf '\n'
+curl -q -fsS --noproxy '*' --max-time 5 "$base/rpc" \
+  -H 'Content-Type: application/json' --data-binary @- <<JSON
+{
+  "jsonrpc": "2.0",
+  "id": "call-1",
+  "method": "predictions.request",
+  "params": {
+    "requestId": "rain-1",
+    "createdAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+    "consumer": { "id": "local-demo" },
+    "prediction": {
+      "domain": "weather.precipitation",
+      "question": "Will it rain at the test station in the next 24 hours?",
+      "horizon": "24h",
+      "desiredOutput": "binary-probability"
+    }
+  }
+}
+JSON
+printf '\n'
+```
+
+Look for `id = call-1`, `result.requestId = rain-1` and `result.status = completed`. The example always returns `result.forecast.probability = 0.42`. Use it to check the interface only. Stop the local server with Ctrl+C.
+
 ## Status
 
 OPP is currently a public draft protocol and reference SDK in the `0.x` phase. The current wire format and schemas are usable, but they are not yet frozen as a `1.0` standard.

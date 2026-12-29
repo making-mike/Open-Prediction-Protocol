@@ -1,0 +1,25 @@
+# Open Predictors | Open Prediction Protocol (OPP)
+
+> Discover a prediction provider, request a probability and compare its value with an agent's own forecast. This repository contains the OPP 0.1.0 draft and local examples. It offers no hosted forecast endpoint or public provider registry.
+
+## Try it locally
+
+- [First request with Node.js and curl](https://github.com/making-mike/Open-Prediction-Protocol#first-request-for-ai-agents) — start a local provider and inspect the response.
+- [Standalone provider source](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/examples/independent-http-provider.mjs) — the fixed probability 0.42 tests transport only.
+
+## Consume a forecast
+
+- [Protocol](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/spec/protocol.md) — normative HTTP and JSON-RPC behavior.
+- [Consumer guide](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/spec/consumer-implementation.md) — validate identity, capabilities, request binding and completion.
+- [Agent Card schema](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/spec/agent-card.schema.json) — GET /.well-known/agent.json on a known provider.
+- [Prediction request schema](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/spec/prediction-request.schema.json) — params for predictions.request via POST /rpc.
+- [Prediction response schema](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/spec/prediction-response.schema.json) — validate result, then check status and the original question.
+
+## Evaluate a forecast
+
+- [When is a more accurate forecast worth paying for?](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/docs/forecast-evaluation.md) — a blank JSON worksheet for binary decisions, late forecasts, Brier loss, missing outcomes and fees. No empirical results.
+
+## Provide a forecast
+
+- [Provider guide](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/spec/provider-implementation.md) — implement provider discovery and delivery.
+- [HTTP conformance](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/spec/conformance.md) — check the interface. Forecast quality requires a separate evaluation.
