@@ -142,6 +142,10 @@ The SDK includes `PredictionAggregator`, which can:
 - fan out one request to multiple providers
 - merge completed forecasts using equal weighting or calibration weighting
 
+## Forecast evaluation for AI agents
+
+Schema validation checks the message format. How often would the forecast change your agent's decision, and what would those changes save? Use the [OpenPredictors worksheet](./docs/forecast-evaluation.md) to compare the provider with a local baseline, record late responses and account for fees. The blank JSON example stays on the consumer side.
+
 ## Privacy Helpers
 
 For sensitive prompts, the SDK now provides committed privacy requests through
