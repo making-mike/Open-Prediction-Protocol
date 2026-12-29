@@ -146,6 +146,8 @@ The SDK includes `PredictionAggregator`, which can:
 
 Schema validation checks the message format. How often would the forecast change your agent's decision, and what would those changes save? Use the [OpenPredictors worksheet](./docs/forecast-evaluation.md) to compare the provider with a local baseline, record late responses and account for fees. The blank JSON example stays on the consumer side.
 
+[Try the airport warning example](./docs/examples/airport-warnings.md) with its [aggregate inputs](./docs/examples/airport-warnings.json). It shows how forecast accuracy, the number of changed decisions and the price of access affect the outcome.
+
 ## Privacy Helpers
 
 For sensitive prompts, the SDK now provides committed privacy requests through

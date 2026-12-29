@@ -1,0 +1,193 @@
+{
+  "project": "Open Predictors",
+  "title": "How much was an hour-ahead airport warning worth?",
+  "version": 1,
+  "published": "2026-12-29",
+  "report": "https://github.com/making-mike/Open-Prediction-Protocol/blob/main/docs/examples/airport-warnings.md",
+  "artifact": "consumer_evaluation_example",
+  "evidence": "historical_replay",
+  "status": "complete",
+  "scope": "Full access at six US airports, with a separate decision for each scheduled hour",
+  "lead_minutes": 60,
+  "airports": [
+    "ATL",
+    "DEN",
+    "DFW",
+    "LGA",
+    "ORD",
+    "SFO"
+  ],
+  "planned_hours_per_day": 84,
+  "action": "Warn at p >= 1/3",
+  "costs": {
+    "unit": "test_credit",
+    "false_alarm": 1,
+    "miss": 2,
+    "per_planned_airport_hour": 0.015
+  },
+  "source": {
+    "name": "U.S. Department of Transportation, Bureau of Transportation Statistics, Reporting Carrier On-Time Performance",
+    "url": "https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ",
+    "archives": "https://transtats.bts.gov/PREZIP/",
+    "analysis": "Open Predictors calculated these aggregate evaluation metrics independently. No flight records are included."
+  },
+  "limitations": [
+    "The replay uses final timetables and reconstructed event times.",
+    "Delivery, actions and fees are simulated.",
+    "Totals support checking the scoring calculation. They cannot recreate the forecasts."
+  ],
+  "resampling": {
+    "method": "Paired circular blocks within each contiguous date segment, all six airports together. Truncate the last block per segment to retain its length.",
+    "replicates": 10000,
+    "block_days": 3,
+    "interval": "central 95%, trim 250 observations at either end",
+    "generator": "Python 3.12 random.Random, randrange(segment_length) once per block"
+  },
+  "daily_columns": [
+    "resolved",
+    "sum_squared_error_baseline",
+    "sum_squared_error_with_gate_data",
+    "gross_saving_test_credits"
+  ],
+  "months": [
+    {
+      "month": "2025-03",
+      "planned": 2268,
+      "resolved": 2267,
+      "annulled": 1,
+      "unknown": 0,
+      "positive": 244,
+      "baseline": {
+        "brier": 0.0878572349,
+        "misses": 192,
+        "false_alarms": 66
+      },
+      "with_gate_data": {
+        "brier": 0.0836521622,
+        "misses": 188,
+        "false_alarms": 69
+      },
+      "warnings_added": 43,
+      "warnings_removed": 36,
+      "days": 27,
+      "days_with_lower_brier": 22,
+      "net_saving_95_interval": [
+        -59.02,
+        4.98
+      ],
+      "unknown_action_changes": 0,
+      "brier_reduction_95_interval": [
+        0.001982099,
+        0.0067183793
+      ],
+      "day_ranges_inclusive": [
+        [
+          2,
+          8
+        ],
+        [
+          11,
+          30
+        ]
+      ],
+      "seed": 358596,
+      "daily": [
+        [84, 6.240508998568, 5.78352607794, 2],
+        [84, 6.737066572076, 6.412224270117, 1],
+        [83, 9.347280381451, 10.104005622141, -7],
+        [84, 10.774597402089, 9.666325356404, 2],
+        [84, 6.009607704086, 5.834774474168, -1],
+        [84, 15.366269716083, 14.097251723434, 7],
+        [84, 4.906644827675, 4.36818040774, -1],
+        [84, 1.982916839829, 1.961332912587, 0],
+        [84, 9.915805734568, 10.000481230398, -5],
+        [84, 2.357982161624, 2.17861534893, 0],
+        [84, 7.037068190692, 6.880423662171, 2],
+        [84, 12.122545925836, 9.694670589573, 9],
+        [84, 12.568358199054, 12.419830468799, 0],
+        [84, 6.231577597902, 5.844620362807, 0],
+        [84, 8.18029143888, 8.205629179323, -2],
+        [84, 12.170978442316, 12.421161321823, -2],
+        [84, 3.452679011611, 2.986727114832, 1],
+        [84, 4.864771675181, 4.451044072554, 1],
+        [84, 2.063075047895, 1.991951406427, 0],
+        [84, 4.873548645836, 4.848574011465, -1],
+        [84, 1.79454832853, 1.815050261693, -1],
+        [84, 7.254496503543, 6.532956400999, 2],
+        [84, 12.989272689815, 12.528707814962, -3],
+        [84, 8.054814962997, 7.56876126521, -2],
+        [84, 7.291285735496, 6.688229381268, -3],
+        [84, 2.77444271305, 2.640556709056, 2],
+        [84, 11.809916008867, 11.713840205834, 4]
+      ]
+    },
+    {
+      "month": "2025-04",
+      "planned": 2352,
+      "resolved": 2351,
+      "annulled": 0,
+      "unknown": 1,
+      "positive": 268,
+      "baseline": {
+        "brier": 0.0857277532,
+        "misses": 201,
+        "false_alarms": 68
+      },
+      "with_gate_data": {
+        "brier": 0.0809949493,
+        "misses": 183,
+        "false_alarms": 84
+      },
+      "warnings_added": 66,
+      "warnings_removed": 32,
+      "days": 28,
+      "days_with_lower_brier": 20,
+      "net_saving_95_interval": [
+        -48.28,
+        20.72
+      ],
+      "unknown_action_changes": 0,
+      "brier_reduction_95_interval": [
+        0.0007623938,
+        0.0091723766
+      ],
+      "day_ranges_inclusive": [
+        [
+          2,
+          29
+        ]
+      ],
+      "seed": 358597,
+      "daily": [
+        [83, 14.285343169536, 12.708948977544, 0],
+        [84, 11.049875410357, 9.351444809438, 3],
+        [84, 16.938142526036, 16.136484822881, -2],
+        [84, 5.962640728629, 5.818584802365, -1],
+        [84, 14.264572744665, 13.532189583266, 5],
+        [84, 7.077731289325, 6.721000101575, 2],
+        [84, 5.75492563287, 4.990129055331, 3],
+        [84, 7.739392012063, 6.831872958855, 4],
+        [84, 5.534651533573, 5.870259806559, -1],
+        [84, 5.653910696527, 5.650478607641, -1],
+        [84, 1.936282697591, 1.71831374166, 0],
+        [84, 5.012082868649, 5.536155452314, -3],
+        [84, 2.642235176409, 2.874116038095, -1],
+        [84, 3.08636014763, 2.873907397705, 0],
+        [84, 5.086447696107, 6.370508750845, -8],
+        [84, 11.655114880922, 11.450823657787, 1],
+        [84, 11.983544739521, 7.568201125552, 13],
+        [84, 2.919808880168, 2.944108804113, 3],
+        [84, 11.541687161694, 11.452116103869, -2],
+        [84, 4.23052523742, 3.841346179401, 2],
+        [84, 4.990919716606, 5.182114317552, 0],
+        [84, 5.617945825026, 6.041771745462, -1],
+        [84, 6.884359589675, 7.452882241187, -1],
+        [84, 9.650353627184, 8.527925069437, 0],
+        [84, 4.671845142573, 4.563507854792, 0],
+        [84, 7.722319971788, 7.143789539326, 3],
+        [84, 4.881685526991, 4.657082418437, 1],
+        [84, 2.771243138403, 2.609061750878, 1]
+      ]
+    }
+  ]
+}

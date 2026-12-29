@@ -17,7 +17,9 @@
 
 ## Evaluate a forecast
 
-- [When is a more accurate forecast worth paying for?](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/docs/forecast-evaluation.md) — a blank JSON worksheet for binary decisions, late forecasts, Brier loss, missing outcomes and fees. No empirical results.
+- [When is a more accurate forecast worth paying for?](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/docs/forecast-evaluation.md) — a blank JSON worksheet for binary decisions, late forecasts, Brier loss, missing outcomes and fees. Use it to plan a comparison before collecting outcomes.
+- [Airport warning example](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/docs/examples/airport-warnings.md) — a March–April 2025 historical replay with simulated costs. Check the effect of paying for a more accurate forecast.
+- [Airport evaluation inputs](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/docs/examples/airport-warnings.json) — monthly counts and daily totals for reproducing the price calculation and intervals. No individual flight records.
 
 ## Provide a forecast
 

@@ -8,6 +8,8 @@ Use this worksheet to compare a provider with the best forecast already availabl
 
 This is an optional consumer worksheet. It reports no study results and adds no fields to [OPP](../spec/protocol.md).
 
+[Work through the airport warning example](./examples/airport-warnings.md) using [daily totals](./examples/airport-warnings.json) from a completed historical replay with simulated fees.
+
 ## Before seeing outcomes
 
 1. **Define the event.** Specify the subject, threshold, time window, time zone, outcome source and correction deadline. Give each decision a unique key. List eligible decisions before asking the provider.
