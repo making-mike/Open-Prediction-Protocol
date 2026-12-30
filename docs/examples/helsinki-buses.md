@@ -35,6 +35,10 @@ For this week the saving before any access fee was `13 × cost of a false alarm 
 - Brier score is the mean squared difference between the probability and the zero-or-one outcome. Lower is better. We gave equal weight to each route within each day, then equal weight to each day. HFP lowered the daily mean error on six of seven days. The intervals resample paired days with replacement 10,000 times. With just one holiday week and possible dependence between days, treat them as descriptive.
 - Open Prediction Engine recorded both sides. This comparison measures the value of an input under the tested conditions. It cannot establish the engine’s effect, what customers will pay or how another provider will perform.
 
+## Compare with a replay
+
+The [90-day Zürich example](./zurich-timing.md) uses archived journeys with simulated delivery times. Use it to test timing assumptions. The two studies cover different journeys and use different models and weighting, so their percentage improvements cannot rank providers.
+
 ## Data credit
 
 © Digitransit / HSL 2026. [Timetables](https://www.hsl.fi/en/hsl/open-data), [GTFS Realtime](https://hsldevcom.github.io/gtfs_rt/) and [HFP](https://www.digitransit.fi/en/developers/apis/5-realtime-api/vehicle-positions/high-frequency-positioning/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the [Digitransit terms](https://www.digitransit.fi/en/developers/apis/7-terms-of-use/). The [accompanying data](./helsinki-buses.json) lists receipt dates and times in UTC. We selected routes and stops, matched messages, simulated a delay, produced forecasts and aggregated scores. Open Predictors is responsible for this analysis. No endorsement is implied.

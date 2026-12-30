@@ -150,6 +150,7 @@ Schema validation checks the message format. How often would the forecast change
 | --- | --- |
 | Would the warning save enough to cover the fee? | [Airport warnings](./docs/examples/airport-warnings.md) · [Aggregate inputs](./docs/examples/airport-warnings.json) |
 | What if the source arrives 90 seconds later? | [Helsinki bus delay forecasts](./docs/examples/helsinki-buses.md) · [Daily scores](./docs/examples/helsinki-buses.json) |
+| Does the gain depend on an assumed slow baseline? | [Zürich bus replay over 90 days](./docs/examples/zurich-timing.md) · [Timing scenarios](./docs/examples/zurich-timing.json) |
 | Which input changed the decision? | [One or two ship positions for a port arrival warning](./docs/examples/port-arrivals.md) |
 
 ## Privacy Helpers
