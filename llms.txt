@@ -7,6 +7,11 @@
 - [First request with Node.js and curl](https://github.com/making-mike/Open-Prediction-Protocol#first-request-for-ai-agents) — start a local provider and inspect the response.
 - [Standalone provider source](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/examples/independent-http-provider.mjs) — the fixed probability 0.42 tests transport only.
 
+## Check reuse rights
+
+- [Apache License 2.0](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/LICENSE) — the OPP specification, SDK and generator permit commercial use under these terms. Check each forecast feed and dataset separately.
+- [Package license notes](https://github.com/making-mike/Open-Prediction-Protocol#license) — build from current source to avoid inconsistent license metadata in the historical archives.
+
 ## Consume a forecast
 
 - [Protocol](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/spec/protocol.md) — normative HTTP and JSON-RPC behavior.
