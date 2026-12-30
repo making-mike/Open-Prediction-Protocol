@@ -54,6 +54,31 @@ Report planned, on-time, fallback and unresolved counts. Give denominators. With
 
 Once all outcomes are known, the break-even price per billable request is `(gross saving - other incremental costs) / number billed`. A nonpositive numerator leaves no room for a positive price. If none were billed, leave the price undefined.
 
+## Which requests are worth buying?
+
+Test your buying rule against three simple alternatives on the same decisions. Stay local, buy every time, or buy near the warning threshold. Choose the price and the width of the band in advance. Use only information available **before** the request to decide whether to pay.
+
+Try these six **invented decisions** in order. All forecasts arrive on time. Each mistake costs 2 credits, so warn at 0.50 or higher. Each request costs 1 credit.
+
+| Input | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Local probability | 0.48 | 0.55 | 0.90 | 0.10 | 0.80 | 0.20 |
+| Provider probability | 0.62 | 0.35 | 0.95 | 0.08 | 0.94 | 0.15 |
+| Outcome | 1 | 0 | 1 | 0 | 1 | 0 |
+
+Use the provider's probability when purchased and the local one otherwise.
+
+| Buying rule | Requests | Mistakes | Fees | Net saving vs local |
+| --- | --- | ---: | ---: | ---: |
+| Local only | None | 2 | 0 | 0 |
+| Every time | 1–6 | 0 | 6 | −2 |
+| Every third decision, starting at 1 | 1, 4 | 1 | 2 | 0 |
+| Local probability from 0.40 through 0.60 | 1, 2 | 0 | 2 | +2 |
+
+At the same cost, buying near the threshold fixes one more mistake than buying at fixed intervals. The ranking can change on new data.
+
+To replay a rule you need to know what each requested forecast would have delivered by the deadline and at what cost. If the log lacks that evidence, mark the comparison incomplete. The [airport totals](./examples/airport-warnings.json) alone cannot tell you which hours to buy.
+
 ## What did the extra input add?
 
 If the new package includes two signals, freeze a third forecast with only one of them. Use the same fallback, outcome rules and deadlines. Compare the full package with this simpler option on every planned decision. Subtract the extra fees from the reduction in decision loss to value the upgrade. If the upgrade price is unknown, report only the change in decision loss.
