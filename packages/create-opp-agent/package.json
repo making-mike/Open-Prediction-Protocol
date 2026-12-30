@@ -2,7 +2,7 @@
   "name": "create-opp-agent",
   "version": "0.1.0",
   "description": "Minimal scaffolding tool for bootstrapping an OPP provider package.",
-  "license": "ISC",
+  "license": "Apache-2.0",
   "type": "module",
   "types": "./dist/index.d.ts",
   "bin": {

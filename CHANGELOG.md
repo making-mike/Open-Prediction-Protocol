@@ -15,6 +15,7 @@ In progress toward the next draft release.
 
 ### Changed
 
+- align the SDK and generator manifests with the repository’s Apache-2.0 license and include its full text in the generator package
 - replace `privacy.mode = "blinded"` with `privacy.mode = "committed"` and structured `privacy.commitment` metadata
 - switch the reference privacy helper from deterministic public hashes to per-request HMAC commitments with local reveal secrets
 - expand HTTP provider conformance and regression coverage for request binding, provider identity mismatches, malformed streams, and sanitized invalid-request errors

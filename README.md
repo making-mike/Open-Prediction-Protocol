@@ -224,6 +224,12 @@ This keeps the canonical response schema unchanged while allowing long-running p
 }
 ```
 
+## License
+
+The OPP specification, reference SDK, documentation and `create-opp-agent` are available under the [Apache License 2.0](./LICENSE). You can build commercial products with them subject to its terms. Data sources, forecast feeds and third-party dependencies may have their own terms.
+
+The historical `0.1.0` archives checked into `.release/` have inconsistent license metadata. Both manifests say ISC, and the generator archive points outside its package for the license text. Build from the current source for a complete license file in each package. This correction leaves any rights granted by earlier distributions intact.
+
 ## Project Structure
 
 ```text
