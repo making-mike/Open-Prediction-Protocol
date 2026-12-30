@@ -1,0 +1,347 @@
+{
+  "title": "What does a 90-second delay do to a bus forecast?",
+  "artifact": "consumer_evaluation_example",
+  "report": "https://github.com/making-mike/Open-Prediction-Protocol/blob/main/docs/examples/helsinki-buses.md",
+  "source_data": {
+    "attribution": "© Digitransit / HSL 2026",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.digitransit.fi/en/developers/apis/7-terms-of-use/",
+    "timetable_url": "https://www.hsl.fi/en/hsl/open-data",
+    "gtfs_rt_url": "https://hsldevcom.github.io/gtfs_rt/",
+    "hfp_url": "https://www.digitransit.fi/en/developers/apis/5-realtime-api/vehicle-positions/high-frequency-positioning/",
+    "schedule_received_utc": "2026-12-19T23:20:18Z",
+    "development_archive_receipt_span_utc": [
+      "2026-10-28T23:13:24Z",
+      "2026-12-18T22:59:41Z"
+    ],
+    "receipt_times": "Each daily interval runs from the first to the last recorded receipt within the study collection across all six monitored routes, truncated to seconds in UTC. Interruptions occurred on December 22 and 23.",
+    "processing": "Selected scheduled stops, matched messages available before the cutoff, computed forecasts and aggregate scores. No feed records are included. The analysis is by Open Predictors. No endorsement is implied."
+  },
+  "scope": {
+    "routes": [
+      "21",
+      "40",
+      "52",
+      "71",
+      "600"
+    ],
+    "development_route_excluded": "560",
+    "scheduled_arrival_utc": "10:00 inclusive to 16:00 exclusive",
+    "target_delay_seconds_at_least": 180,
+    "input_cutoff_seconds_before_scheduled_arrival": 311,
+    "alert_probability_at_least": 0.5,
+    "model_inputs": {
+      "local": "Timetable and earlier arrivals from GTFS-RT, without HSL's estimated arrival time",
+      "hfp": "Local model plus high-frequency stop events as received",
+      "hfp_lag90": "Local model with the same HFP input delayed by 90 seconds in simulation",
+      "eta": "Local model plus calibrated HSL estimated time of arrival",
+      "eta_hfp": "ETA model plus HFP as received"
+    },
+    "brier": "Mean squared probability error within each route-day, then the unweighted mean of the five route scores. Average the seven daily means with equal weights.",
+    "alerts": "Counts across scored arrivals at the fixed threshold. Missed delays are late arrivals with no alert. This file omits alert counts for the simulated lag.",
+    "bootstrap": {
+      "unit": "whole paired day",
+      "draws_per_sample": 7,
+      "replications": 10000,
+      "python_random_seed": 56021,
+      "interval": "Empirical quantiles 0.025 and 0.975 using zero-based floor((replications - 1) * q)"
+    },
+    "commit_deadline_seconds_before_scheduled_arrival_exclusive": 301
+  },
+  "excluded_arrivals": {
+    "no_confirmation": 826,
+    "already_passed": 46,
+    "cancelled_or_skipped": 26,
+    "ambiguous": 11
+  },
+  "days": [
+    {
+      "date": "2026-12-21",
+      "planned": 1817,
+      "scored": 1764,
+      "late": 622,
+      "brier": {
+        "local": 0.10275725532453,
+        "hfp": 0.10035723188658,
+        "hfp_lag90": 0.10240798206679,
+        "eta": 0.09364228947737,
+        "eta_hfp": 0.09358200757707
+      },
+      "alerts": {
+        "local": {
+          "false_alarms": 51,
+          "missed_delays": 192
+        },
+        "hfp": {
+          "false_alarms": 46,
+          "missed_delays": 195
+        },
+        "eta": {
+          "false_alarms": 54,
+          "missed_delays": 176
+        },
+        "eta_hfp": {
+          "false_alarms": 47,
+          "missed_delays": 182
+        }
+      },
+      "receipts_utc": {
+        "hfp": [
+          "2026-12-21T09:43:31Z",
+          "2026-12-21T16:29:59Z"
+        ],
+        "gtfs_rt": [
+          "2026-12-21T09:44:45Z",
+          "2026-12-21T16:28:49Z"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "planned": 1817,
+      "scored": 1751,
+      "late": 487,
+      "brier": {
+        "local": 0.09096500806699,
+        "hfp": 0.08548781705252,
+        "hfp_lag90": 0.09081977598494,
+        "eta": 0.08082554731758,
+        "eta_hfp": 0.07954249494545
+      },
+      "alerts": {
+        "local": {
+          "false_alarms": 45,
+          "missed_delays": 162
+        },
+        "hfp": {
+          "false_alarms": 39,
+          "missed_delays": 161
+        },
+        "eta": {
+          "false_alarms": 34,
+          "missed_delays": 157
+        },
+        "eta_hfp": {
+          "false_alarms": 32,
+          "missed_delays": 157
+        }
+      },
+      "receipts_utc": {
+        "hfp": [
+          "2026-12-22T09:43:31Z",
+          "2026-12-22T16:29:59Z"
+        ],
+        "gtfs_rt": [
+          "2026-12-22T09:44:46Z",
+          "2026-12-22T16:28:46Z"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "planned": 1760,
+      "scored": 1019,
+      "late": 189,
+      "brier": {
+        "local": 0.0844776453563,
+        "hfp": 0.08427655565793,
+        "hfp_lag90": 0.08462395264556,
+        "eta": 0.08445826621491,
+        "eta_hfp": 0.08449536726292
+      },
+      "alerts": {
+        "local": {
+          "false_alarms": 15,
+          "missed_delays": 94
+        },
+        "hfp": {
+          "false_alarms": 16,
+          "missed_delays": 92
+        },
+        "eta": {
+          "false_alarms": 15,
+          "missed_delays": 93
+        },
+        "eta_hfp": {
+          "false_alarms": 16,
+          "missed_delays": 94
+        }
+      },
+      "receipts_utc": {
+        "hfp": [
+          "2026-12-23T12:38:52Z",
+          "2026-12-23T16:29:59Z"
+        ],
+        "gtfs_rt": [
+          "2026-12-23T12:39:45Z",
+          "2026-12-23T16:28:47Z"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "planned": 1301,
+      "scored": 1284,
+      "late": 93,
+      "brier": {
+        "local": 0.0337069607126,
+        "hfp": 0.03287098604065,
+        "hfp_lag90": 0.03369596596723,
+        "eta": 0.03160496303542,
+        "eta_hfp": 0.02997364518544
+      },
+      "alerts": {
+        "local": {
+          "false_alarms": 34,
+          "missed_delays": 31
+        },
+        "hfp": {
+          "false_alarms": 33,
+          "missed_delays": 31
+        },
+        "eta": {
+          "false_alarms": 30,
+          "missed_delays": 30
+        },
+        "eta_hfp": {
+          "false_alarms": 28,
+          "missed_delays": 30
+        }
+      },
+      "receipts_utc": {
+        "hfp": [
+          "2026-12-24T09:43:31Z",
+          "2026-12-24T16:29:58Z"
+        ],
+        "gtfs_rt": [
+          "2026-12-24T09:44:45Z",
+          "2026-12-24T16:28:48Z"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "planned": 1301,
+      "scored": 1279,
+      "late": 36,
+      "brier": {
+        "local": 0.01535786160893,
+        "hfp": 0.01438048673464,
+        "hfp_lag90": 0.0153451275804,
+        "eta": 0.01323479822898,
+        "eta_hfp": 0.01270759484325
+      },
+      "alerts": {
+        "local": {
+          "false_alarms": 16,
+          "missed_delays": 12
+        },
+        "hfp": {
+          "false_alarms": 12,
+          "missed_delays": 13
+        },
+        "eta": {
+          "false_alarms": 11,
+          "missed_delays": 13
+        },
+        "eta_hfp": {
+          "false_alarms": 11,
+          "missed_delays": 12
+        }
+      },
+      "receipts_utc": {
+        "hfp": [
+          "2026-12-25T09:43:31Z",
+          "2026-12-25T16:29:59Z"
+        ],
+        "gtfs_rt": [
+          "2026-12-25T09:44:45Z",
+          "2026-12-25T16:28:48Z"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "planned": 1301,
+      "scored": 1299,
+      "late": 130,
+      "brier": {
+        "local": 0.03441333670383,
+        "hfp": 0.03483805668784,
+        "hfp_lag90": 0.03439122499993,
+        "eta": 0.03190772125956,
+        "eta_hfp": 0.03148690337304
+      },
+      "alerts": {
+        "local": {
+          "false_alarms": 20,
+          "missed_delays": 38
+        },
+        "hfp": {
+          "false_alarms": 22,
+          "missed_delays": 39
+        },
+        "eta": {
+          "false_alarms": 18,
+          "missed_delays": 39
+        },
+        "eta_hfp": {
+          "false_alarms": 18,
+          "missed_delays": 41
+        }
+      },
+      "receipts_utc": {
+        "hfp": [
+          "2026-12-26T09:43:31Z",
+          "2026-12-26T16:29:59Z"
+        ],
+        "gtfs_rt": [
+          "2026-12-26T09:44:45Z",
+          "2026-12-26T16:28:48Z"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "planned": 1301,
+      "scored": 1293,
+      "late": 161,
+      "brier": {
+        "local": 0.05020833397251,
+        "hfp": 0.04804236238127,
+        "hfp_lag90": 0.05020890188468,
+        "eta": 0.04684413092076,
+        "eta_hfp": 0.04636786575881
+      },
+      "alerts": {
+        "local": {
+          "false_alarms": 32,
+          "missed_delays": 49
+        },
+        "hfp": {
+          "false_alarms": 28,
+          "missed_delays": 54
+        },
+        "eta": {
+          "false_alarms": 25,
+          "missed_delays": 59
+        },
+        "eta_hfp": {
+          "false_alarms": 22,
+          "missed_delays": 61
+        }
+      },
+      "receipts_utc": {
+        "hfp": [
+          "2026-12-27T09:43:32Z",
+          "2026-12-27T16:29:56Z"
+        ],
+        "gtfs_rt": [
+          "2026-12-27T09:44:45Z",
+          "2026-12-27T16:28:48Z"
+        ]
+      }
+    }
+  ]
+}

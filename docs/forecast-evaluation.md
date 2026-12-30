@@ -10,6 +10,8 @@ This is an optional consumer worksheet. It reports no study results and adds no 
 
 [Work through the airport warning example](./examples/airport-warnings.md) using [daily totals](./examples/airport-warnings.json) from a completed historical replay with simulated fees.
 
+[Test the cost of a late update](./examples/helsinki-buses.md) with [seven days of bus forecast scores](./examples/helsinki-buses.json). Compare a fast input with a simulated delay and account for information already available to your agent.
+
 ## Before seeing outcomes
 
 1. **Define the event.** Specify the subject, threshold, time window, time zone, outcome source and correction deadline. Give each decision a unique key. List eligible decisions before asking the provider.

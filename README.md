@@ -148,6 +148,8 @@ Schema validation checks the message format. How often would the forecast change
 
 [Try the airport warning example](./docs/examples/airport-warnings.md) with its [aggregate inputs](./docs/examples/airport-warnings.json). It shows how forecast accuracy, the number of changed decisions and the price of access affect the outcome.
 
+[Compare bus delay forecasts in Helsinki](./docs/examples/helsinki-buses.md) with [daily scores](./docs/examples/helsinki-buses.json). See how a simulated 90-second delay affected the value of a faster feed.
+
 ## Privacy Helpers
 
 For sensitive prompts, the SDK now provides committed privacy requests through
