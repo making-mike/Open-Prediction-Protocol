@@ -54,6 +54,12 @@ Report planned, on-time, fallback and unresolved counts. Give denominators. With
 
 Once all outcomes are known, the break-even price per billable request is `(gross saving - other incremental costs) / number billed`. A nonpositive numerator leaves no room for a positive price. If none were billed, leave the price undefined.
 
+## What did the extra input add?
+
+If the new package includes two signals, freeze a third forecast with only one of them. Use the same fallback, outcome rules and deadlines. Compare the full package with this simpler option on every planned decision. Subtract the extra fees from the reduction in decision loss to value the upgrade. If the upgrade price is unknown, report only the change in decision loss.
+
+[Try the port arrival example](./examples/port-arrivals.md) to see how a second ship position can change an alert.
+
 ## What if outcomes are missing?
 
 If all costs are known, start with the gross saving on resolved rows and subtract all incremental fees once. For each unresolved decision, add the following range to that subtotal.

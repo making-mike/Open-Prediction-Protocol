@@ -27,6 +27,7 @@
 - [Airport evaluation inputs](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/docs/examples/airport-warnings.json) — monthly counts and daily totals for reproducing the price calculation and intervals. No individual flight records.
 - [Helsinki bus delay example](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/docs/examples/helsinki-buses.md) — compare the value of high-frequency stop events as received and with a simulated 90-second delay.
 - [Helsinki daily scores](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/docs/examples/helsinki-buses.json) — seven days of aggregate scores, alert counts, data credits and receipt times.
+- [Port arrival example](https://raw.githubusercontent.com/making-mike/Open-Prediction-Protocol/main/docs/examples/port-arrivals.md) — isolate the value of a second ship position in a small forward pilot. Check sensitivity to missing outcomes.
 
 ## Provide a forecast
 
